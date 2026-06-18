@@ -47,16 +47,16 @@ export default function Reveal({
       window.clearTimeout(fallback);
     };
   }, []);
+  const Component = Tag as any;
 
-  // @ts-expect-error — dynamic tag with a forwarded ref
   return (
-    <Tag
+    <Component
       ref={ref}
       className={`reveal ${className}`.trim()}
       data-shown={shown}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
     >
       {children}
-    </Tag>
+    </Component>
   );
 }
