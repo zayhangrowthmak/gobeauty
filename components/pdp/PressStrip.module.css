@@ -1,0 +1,35 @@
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 40px;
+  padding: 30px var(--gutter);
+  border-top: 1px solid var(--ink-08);
+  border-bottom: 1px solid var(--ink-08);
+}
+.label {
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: var(--track-label);
+  color: var(--ink-45);
+}
+.list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 38px;
+  margin: 0;
+  padding: 0;
+}
+.item {
+  font-family: var(--font-display);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.96rem;
+  color: var(--ink-80);
+  white-space: nowrap;
+}

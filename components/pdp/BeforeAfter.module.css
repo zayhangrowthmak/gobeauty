@@ -1,0 +1,84 @@
+.fig {
+  margin: 0;
+}
+
+.wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--ivory);
+  touch-action: none;
+  cursor: ew-resize;
+  user-select: none;
+}
+
+.img {
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.before {
+  position: absolute;
+  inset: 0;
+  will-change: clip-path;
+}
+
+.tag {
+  position: absolute;
+  top: 16px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--track-label);
+  font-size: 0.66rem;
+  padding: 6px 10px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.tagBefore {
+  left: 16px;
+}
+.tagAfter {
+  right: 16px;
+}
+
+.line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--bg);
+  transform: translateX(-0.5px);
+  pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.handle {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  display: grid;
+  place-items: center;
+  transition: transform var(--fast) var(--ease), background var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+.handle:hover,
+.handle:focus-visible {
+  background: var(--ink);
+  color: var(--bg);
+  outline: none;
+}
+
+.cap {
+  margin-top: 16px;
+  font-size: 0.8rem;
+  color: var(--ink-45);
+  letter-spacing: 0.02em;
+}

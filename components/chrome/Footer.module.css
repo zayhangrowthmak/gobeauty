@@ -1,0 +1,87 @@
+.footer {
+  background: var(--bg);
+  border-top: 1px solid var(--ink-08);
+  padding: clamp(48px, 7vw, 96px) var(--gutter) 0;
+}
+.top {
+  display: grid;
+  grid-template-columns: 0.9fr 2fr;
+  gap: 48px;
+  padding-bottom: 56px;
+}
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.logo {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2.2rem;
+  letter-spacing: 0.06em;
+}
+.tag {
+  font-family: var(--font-display);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  color: var(--ink-60);
+  max-width: 22ch;
+}
+.cols {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+.colHead {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: var(--track-label);
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.col a {
+  font-size: 0.84rem;
+  color: var(--ink-60);
+  transition: color var(--fast) var(--ease);
+}
+.col a:hover {
+  color: var(--ink);
+}
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 0;
+  border-top: 1px solid var(--ink-08);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: var(--track-label);
+  color: var(--ink-45);
+}
+
+@media (max-width: 860px) {
+  .top {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .cols {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

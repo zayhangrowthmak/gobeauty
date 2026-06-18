@@ -1,0 +1,215 @@
+.page {
+  overflow-x: clip;
+  padding-top: 86px; /* clear the fixed SiteNav */
+}
+
+.wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+.narrow {
+  max-width: 860px;
+}
+
+/* ── hero ── */
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(28px, 5vw, 80px);
+  padding-top: clamp(28px, 4vw, 56px);
+  padding-bottom: clamp(40px, 6vw, 80px);
+}
+.galleryCol {
+  position: relative;
+}
+.galleryInner {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+}
+.buyCol {
+  padding-top: 8px;
+}
+
+/* ── generic section ── */
+.section {
+  padding-top: var(--section-y);
+  padding-bottom: var(--section-y);
+}
+.sectionIvory {
+  background: var(--ivory);
+}
+.sectionSand {
+  background: var(--sand);
+}
+
+.sectionHead {
+  max-width: 60ch;
+  margin-bottom: clamp(30px, 4vw, 54px);
+}
+.sectionHead h2 {
+  font-size: clamp(1.8rem, 3.4vw, 2.7rem);
+  margin-top: 14px;
+}
+.sectionHeadCenter {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+/* ── the science intro ── */
+.science {
+  display: grid;
+  grid-template-columns: 0.6fr 1fr;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+.scienceLead {
+  font-family: var(--font-display);
+  font-weight: 300;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  line-height: 1.32;
+}
+.scienceBody {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: var(--ink-80);
+  font-size: 1.02rem;
+  line-height: 1.7;
+  max-width: 56ch;
+}
+
+/* ── benefits ── */
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 56px;
+}
+.benefit {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: start;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--ink-12);
+  font-size: 0.98rem;
+  color: var(--ink-80);
+}
+.benefitMark {
+  margin-top: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+
+/* ── before/after split ── */
+.ba {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+.baCopy h2 {
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+}
+.baClaim {
+  font-family: var(--font-display);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 1.05rem;
+  color: var(--coral);
+  margin-top: 18px;
+}
+.baText {
+  margin-top: 18px;
+  color: var(--ink-80);
+  font-size: 1rem;
+  line-height: 1.65;
+  max-width: 42ch;
+}
+.baStat {
+  display: flex;
+  gap: 40px;
+  margin-top: 30px;
+}
+.baStat dt {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 2rem;
+  line-height: 1;
+}
+.baStat dd {
+  margin: 6px 0 0;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: var(--track-label);
+  color: var(--ink-45);
+}
+
+/* ── featured ingredients ── */
+.ingredients {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--ink-12);
+  border: 1px solid var(--ink-12);
+}
+.ingredient {
+  background: var(--bg);
+  padding: 30px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: background var(--fast) var(--ease);
+}
+.ingredient:hover {
+  background: var(--ivory);
+}
+.ingredientName {
+  font-family: var(--font-display);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 1.05rem;
+}
+.ingredientName span {
+  color: var(--coral);
+  margin-right: 8px;
+}
+.ingredientBody {
+  color: var(--ink-60);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 980px) {
+  .ingredients {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .galleryInner {
+    position: static;
+  }
+  .science,
+  .ba {
+    grid-template-columns: 1fr;
+  }
+  .benefits {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .ingredients {
+    grid-template-columns: 1fr;
+  }
+}

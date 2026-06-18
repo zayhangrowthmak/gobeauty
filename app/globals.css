@@ -1,0 +1,135 @@
+/* ============================================================
+   GŌ Beauty — design tokens, lifted verbatim from the live theme.
+   White canvas · true-black ink · one warm coral · warm neutrals.
+   Oswald (condensed display, self-hosted) over a quiet neutral sans.
+   ============================================================ */
+
+@font-face {
+  font-family: 'Oswald';
+  src: url('/fonts/Oswald-Variable.ttf') format('truetype-variations');
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* surface */
+  --bg: #ffffff;
+  --ivory: #f5f2ee;
+  --cream: #f7f3f1;
+  --sand: #e7dfd9;
+
+  /* ink */
+  --ink: #000000;
+  --ink-90: #111111;
+  --ink-80: rgba(0, 0, 0, 0.8);
+  --ink-60: rgba(0, 0, 0, 0.6);
+  --ink-45: rgba(0, 0, 0, 0.45);
+  --ink-30: rgba(0, 0, 0, 0.3);
+  --ink-12: rgba(0, 0, 0, 0.12);
+  --ink-08: rgba(0, 0, 0, 0.08);
+  --ink-05: rgba(0, 0, 0, 0.05);
+
+  /* accent — the single warm note */
+  --coral: #e8736a;
+  --coral-deep: #d8584e;
+  --blush: #f1b6ad;
+  --blush-wash: rgba(241, 182, 173, 0.16);
+
+  /* feedback */
+  --star: #111111;
+
+  /* type */
+  --font-display: 'Oswald', 'Oswald Fallback', 'Arial Narrow', sans-serif;
+  --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  --track-label: 0.18em;   /* spaced uppercase labels */
+  --track-display: 0.04em; /* headlines */
+  --track-tight: 0.01em;
+
+  /* rhythm */
+  --gutter: clamp(20px, 5vw, 64px);
+  --section-y: clamp(56px, 8vw, 132px);
+  --header-h: 76px;
+
+  /* motion — quiet & quick, per the live theme */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --fast: 0.2s;
+  --slow: 0.45s;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: var(--track-tight);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.04;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: var(--track-display);
+}
+
+p { margin: 0; }
+img { display: block; max-width: 100%; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* spaced uppercase micro-label — used everywhere as the connective tissue */
+.eyebrow {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: var(--track-label);
+  color: var(--ink-60);
+}
+
+/* the reveal-on-scroll primitive (hand-rolled, no preset) */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  will-change: opacity, transform;
+}
+.reveal[data-shown='true'] {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+::selection {
+  background: var(--blush);
+  color: var(--ink);
+}

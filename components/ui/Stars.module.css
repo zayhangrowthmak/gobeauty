@@ -1,0 +1,11 @@
+.row {
+  display: inline-flex;
+  gap: 2px;
+  line-height: 0;
+}
+.star {
+  fill: var(--ink-30);
+}
+.star[data-on='true'] {
+  fill: var(--star);
+}
